@@ -5,39 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Hub Monitor</title>
   <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
   <div class="app">
     <aside class="sidebar">
       <button id="new-chat-btn" class="new-chat-btn" type="button">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
+        <i data-lucide="plus" class="icon"></i>
         <span>Новый чат</span>
+      </button>
+
+      <button id="toggle-icons-btn" class="secondary-btn" type="button">
+        <i data-lucide="layout-grid" class="icon"></i>
+        <span id="icon-count-label">SVG-каталог (360)</span>
       </button>
 
       <div class="section-title">МОНИТОРИНГ СТАТУСА</div>
       <div class="status-list">
         <div class="status-item">
-          <svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 6h16v12H4z" fill="none" stroke="currentColor" stroke-width="2"/>
-            <path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
+          <i data-lucide="file-text" class="icon ok"></i>
           <span>Текст — Стабильно (3)</span>
         </div>
         <div class="status-item">
-          <svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
-            <circle cx="8.5" cy="10" r="1.5" fill="currentColor"/>
-            <path d="M21 15l-5-5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-          </svg>
+          <i data-lucide="image" class="icon ok"></i>
           <span>Фото — Стабильно (3)</span>
         </div>
         <div class="status-item">
-          <svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="6" width="14" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
-            <path d="M17 10l4-2v8l-4-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-          </svg>
+          <i data-lucide="video" class="icon warn"></i>
           <span>Видео — Очередь (2)</span>
         </div>
       </div>
@@ -50,24 +44,15 @@
       <header class="topbar">
         <div id="mode-group" class="segmented" role="group" aria-label="Режим">
           <button type="button" class="seg-btn active" data-mode="Текст">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 6h14M12 6v13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            </svg>
+            <i data-lucide="type" class="icon"></i>
             <span>Текст</span>
           </button>
           <button type="button" class="seg-btn" data-mode="Фото">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
-              <circle cx="9" cy="10" r="1.5" fill="currentColor"/>
-              <path d="M21 15l-5-5L6 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-            </svg>
+            <i data-lucide="image" class="icon"></i>
             <span>Фото</span>
           </button>
           <button type="button" class="seg-btn" data-mode="Видео">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="6" width="14" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
-              <path d="M17 10l4-2v8l-4-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-            </svg>
+            <i data-lucide="film" class="icon"></i>
             <span>Видео</span>
           </button>
         </div>
@@ -76,16 +61,25 @@
         <span id="active-model-badge" class="model-badge"></span>
       </header>
 
+      <section id="icon-picker" class="icon-picker hidden" aria-label="Каталог SVG иконок">
+        <div class="picker-header">
+          <input id="icon-search" type="text" placeholder="Поиск по 360 SVG-иконкам (например: cpu, shield, terminal, zap)..." autocomplete="off" />
+          <span id="selected-icon-info" class="picker-info">Выбрано: cpu</span>
+        </div>
+        <div id="icon-grid" class="icon-grid"></div>
+      </section>
+
       <section id="chat-box" class="chat-box">
-        <div class="msg sys">Система готова. Выберите режим, модель и отправьте запрос.</div>
+        <div class="msg sys">Система готова. Выберите режим, модель или откройте SVG-каталог на 360 иконок.</div>
       </section>
 
       <form id="prompt-form" class="input-bar">
+        <button id="attach-icon-btn" type="button" class="icon-attach-btn" title="Вставить выбранную SVG-иконку в запрос">
+          <i id="current-picked-icon" data-lucide="cpu" class="icon"></i>
+        </button>
         <input id="prompt-input" type="text" placeholder="Введите запрос для модели..." autocomplete="off" />
         <button type="submit" class="send-btn" aria-label="Отправить">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 12h15M13 5l6 7-6 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+          <i data-lucide="send" class="icon"></i>
         </button>
       </form>
     </main>
